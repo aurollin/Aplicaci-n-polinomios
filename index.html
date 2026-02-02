@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende Polinomios - 3º ESO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Nunito', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    .btn-bounce:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bounce:active {
+      transform: translateY(0);
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-correct {
+      animation: pulseCorrect 0.5s ease-out;
+    }
+    @keyframes pulseCorrect {
+      0%, 100% { background-color: #10b981; }
+      50% { background-color: #34d399; }
+    }
+    .shake-wrong {
+      animation: shakeWrong 0.5s ease-out;
+    }
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .polynomial-display {
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    sup {
+      font-size: 0.7em;
+      vertical-align: super;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto gradient-bg">
+   <div class="w-full max-w-4xl mx-auto p-4 md:p-8"><!-- Header -->
+    <header class="text-center mb-8 fade-in">
+     <div class="inline-block bg-white/20 backdrop-blur-sm rounded-2xl px-6 py-2 mb-4"><span class="text-white/90 text-sm font-semibold">📚 3º ESO - Matemáticas</span>
+     </div>
+     <h1 id="main-title" class="text-4xl md:text-5xl font-extrabold text-white mb-3 drop-shadow-lg">Aprende Polinomios</h1>
+     <p id="welcome-message" class="text-white/90 text-lg">¡Bienvenido al mundo de los polinomios! 🎯</p>
+    </header><!-- Navigation Tabs -->
+    <nav class="flex flex-wrap justify-center gap-2 mb-8 fade-in" style="animation-delay: 0.1s;"><button onclick="showSection('teoria')" id="tab-teoria" class="tab-btn tab-active px-5 py-3 rounded-xl font-bold transition-all duration-300 btn-bounce"> 📖 Teoría </button> <button onclick="showSection('ejemplos')" id="tab-ejemplos" class="tab-btn bg-white/30 text-white px-5 py-3 rounded-xl font-bold transition-all duration-300 btn-bounce hover:bg-white/40"> 🔍 Ejemplos </button> <button onclick="showSection('operaciones')" id="tab-operaciones" class="tab-btn bg-white/30 text-white px-5 py-3 rounded-xl font-bold transition-all duration-300 btn-bounce hover:bg-white/40"> ➕ Operaciones </button> <button onclick="showSection('ejercicios')" id="tab-ejercicios" class="tab-btn bg-white/30 text-white px-5 py-3 rounded-xl font-bold transition-all duration-300 btn-bounce hover:bg-white/40"> ✏️ Ejercicios </button> <button onclick="showSection('calculadora')" id="tab-calculadora" class="tab-btn bg-white/30 text-white px-5 py-3 rounded-xl font-bold transition-all duration-300 btn-bounce hover:bg-white/40"> 🧮 Calculadora </button>
+    </nav><!-- Content Sections -->
+    <main><!-- Teoría Section -->
+     <section id="section-teoria" class="content-section fade-in">
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8 mb-6">
+       <h2 class="text-2xl font-bold text-purple-700 mb-4 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">📖</span> ¿Qué es un Polinomio?</h2>
+       <p class="text-gray-700 mb-4 leading-relaxed">Un <strong class="text-purple-600">polinomio</strong> es una expresión algebraica formada por la suma de varios términos llamados <strong class="text-purple-600">monomios</strong>.</p>
+       <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-5 mb-6">
+        <p class="text-center polynomial-display text-purple-800 font-bold">P(x) = 3x<sup>3</sup> + 2x<sup>2</sup> - 5x + 7</p>
+       </div>
+       <h3 class="text-xl font-bold text-purple-700 mb-3">🔑 Conceptos Clave</h3>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+         <h4 class="font-bold text-blue-700 mb-2">📊 Grado del Polinomio</h4>
+         <p class="text-gray-600 text-sm">Es el mayor exponente de la variable. En 3x³ + 2x² - 5x + 7, el grado es <strong>3</strong>.</p>
+        </div>
+        <div class="bg-green-50 rounded-xl p-4 border-l-4 border-green-500">
+         <h4 class="font-bold text-green-700 mb-2">🔢 Coeficiente</h4>
+         <p class="text-gray-600 text-sm">Es el número que multiplica a la variable. En 3x³, el coeficiente es <strong>3</strong>.</p>
+        </div>
+        <div class="bg-orange-50 rounded-xl p-4 border-l-4 border-orange-500">
+         <h4 class="font-bold text-orange-700 mb-2">📍 Término Independiente</h4>
+         <p class="text-gray-600 text-sm">Es el término sin variable. En nuestro ejemplo es <strong>7</strong>.</p>
+        </div>
+        <div class="bg-pink-50 rounded-xl p-4 border-l-4 border-pink-500">
+         <h4 class="font-bold text-pink-700 mb-2">🎯 Coeficiente Principal</h4>
+         <p class="text-gray-600 text-sm">Es el coeficiente del término de mayor grado. Aquí es <strong>3</strong>.</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8">
+       <h2 class="text-2xl font-bold text-purple-700 mb-4 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">📝</span> Tipos de Polinomios</h2>
+       <div class="space-y-4">
+        <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl"><span class="text-3xl">1️⃣</span>
+         <div>
+          <h4 class="font-bold text-orange-700">Monomio</h4>
+          <p class="text-gray-600">Un solo término: <span class="font-mono bg-white px-2 py-1 rounded">5x²</span></p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-xl"><span class="text-3xl">2️⃣</span>
+         <div>
+          <h4 class="font-bold text-teal-700">Binomio</h4>
+          <p class="text-gray-600">Dos términos: <span class="font-mono bg-white px-2 py-1 rounded">3x + 2</span></p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl"><span class="text-3xl">3️⃣</span>
+         <div>
+          <h4 class="font-bold text-indigo-700">Trinomio</h4>
+          <p class="text-gray-600">Tres términos: <span class="font-mono bg-white px-2 py-1 rounded">x² + 2x + 1</span></p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Ejemplos Section -->
+     <section id="section-ejemplos" class="content-section hidden">
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8 mb-6">
+       <h2 class="text-2xl font-bold text-purple-700 mb-6 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">🔍</span> Ejemplos Interactivos</h2>
+       <div class="mb-8">
+        <h3 class="text-lg font-bold text-gray-700 mb-4">Analiza este polinomio:</h3>
+        <div class="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-6 mb-4">
+         <p id="example-polynomial" class="text-center polynomial-display text-purple-800 font-bold">4x<sup>4</sup> - 3x<sup>3</sup> + 2x<sup>2</sup> - x + 5</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-6"><button onclick="revealAnswer('grado')" class="bg-blue-500 hover:bg-blue-600 text-white py-3 px-6 rounded-xl font-bold transition-all btn-bounce"> 🔎 Ver Grado </button> <button onclick="revealAnswer('coeficientes')" class="bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-xl font-bold transition-all btn-bounce"> 🔎 Ver Coeficientes </button> <button onclick="revealAnswer('independiente')" class="bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-xl font-bold transition-all btn-bounce"> 🔎 Ver Término Independiente </button> <button onclick="revealAnswer('principal')" class="bg-pink-500 hover:bg-pink-600 text-white py-3 px-6 rounded-xl font-bold transition-all btn-bounce"> 🔎 Ver Coef. Principal </button>
+        </div>
+        <div id="answer-box" class="hidden bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-5 border-2 border-green-200">
+         <p id="answer-text" class="text-green-800 font-semibold text-center"></p>
+        </div>
+       </div>
+       <div class="border-t-2 border-gray-100 pt-6">
+        <h3 class="text-lg font-bold text-gray-700 mb-4">🎲 Genera un nuevo polinomio aleatorio:</h3><button onclick="generateRandomPolynomial()" class="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white py-4 px-6 rounded-xl font-bold transition-all btn-bounce text-lg"> 🎲 Generar Nuevo Polinomio </button>
+       </div>
+      </div>
+     </section><!-- Operaciones Section -->
+     <section id="section-operaciones" class="content-section hidden">
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8 mb-6">
+       <h2 class="text-2xl font-bold text-purple-700 mb-6 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">➕</span> Operaciones con Polinomios</h2><!-- Suma -->
+       <div class="mb-8 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl">
+        <h3 class="text-xl font-bold text-blue-700 mb-4">➕ Suma de Polinomios</h3>
+        <p class="text-gray-600 mb-4">Se suman los coeficientes de los términos con el mismo grado.</p>
+        <div class="bg-white rounded-xl p-4 space-y-2">
+         <p class="font-mono text-center">P(x) = <span class="text-blue-600">3x²</span> + <span class="text-green-600">2x</span> + <span class="text-orange-600">1</span></p>
+         <p class="font-mono text-center">Q(x) = <span class="text-blue-600">2x²</span> - <span class="text-green-600">x</span> + <span class="text-orange-600">4</span></p>
+         <div class="border-t-2 border-gray-200 my-2"></div>
+         <p class="font-mono text-center font-bold">P(x) + Q(x) = <span class="text-blue-600">5x²</span> + <span class="text-green-600">x</span> + <span class="text-orange-600">5</span></p>
+        </div>
+       </div><!-- Resta -->
+       <div class="mb-8 p-6 bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl">
+        <h3 class="text-xl font-bold text-red-700 mb-4">➖ Resta de Polinomios</h3>
+        <p class="text-gray-600 mb-4">Se restan los coeficientes de los términos con el mismo grado.</p>
+        <div class="bg-white rounded-xl p-4 space-y-2">
+         <p class="font-mono text-center">P(x) = <span class="text-blue-600">3x²</span> + <span class="text-green-600">2x</span> + <span class="text-orange-600">1</span></p>
+         <p class="font-mono text-center">Q(x) = <span class="text-blue-600">2x²</span> - <span class="text-green-600">x</span> + <span class="text-orange-600">4</span></p>
+         <div class="border-t-2 border-gray-200 my-2"></div>
+         <p class="font-mono text-center font-bold">P(x) - Q(x) = <span class="text-blue-600">x²</span> + <span class="text-green-600">3x</span> - <span class="text-orange-600">3</span></p>
+        </div>
+       </div><!-- Multiplicación -->
+       <div class="mb-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl">
+        <h3 class="text-xl font-bold text-green-700 mb-4">✖️ Multiplicación de Polinomios</h3>
+        <p class="text-gray-600 mb-4">Se multiplica cada término del primer polinomio por todos los del segundo.</p>
+        <div class="bg-white rounded-xl p-4 space-y-2">
+         <p class="font-mono text-center">(x + 2) · (x + 3)</p>
+         <p class="font-mono text-center text-sm text-gray-500">= x·x + x·3 + 2·x + 2·3</p>
+         <p class="font-mono text-center text-sm text-gray-500">= x² + 3x + 2x + 6</p>
+         <div class="border-t-2 border-gray-200 my-2"></div>
+         <p class="font-mono text-center font-bold text-green-700">= x² + 5x + 6</p>
+        </div>
+       </div><!-- Identidades Notables -->
+       <div class="p-6 bg-gradient-to-r from-purple-50 to-violet-50 rounded-2xl">
+        <h3 class="text-xl font-bold text-purple-700 mb-4">⭐ Identidades Notables</h3>
+        <div class="grid md:grid-cols-1 gap-4">
+         <div class="bg-white rounded-xl p-4 text-center">
+          <p class="text-purple-600 font-bold mb-2">Cuadrado de una suma</p>
+          <p class="font-mono text-lg">(a + b)² = a² + 2ab + b²</p>
+         </div>
+         <div class="bg-white rounded-xl p-4 text-center">
+          <p class="text-purple-600 font-bold mb-2">Cuadrado de una resta</p>
+          <p class="font-mono text-lg">(a - b)² = a² - 2ab + b²</p>
+         </div>
+         <div class="bg-white rounded-xl p-4 text-center">
+          <p class="text-purple-600 font-bold mb-2">Suma por diferencia</p>
+          <p class="font-mono text-lg">(a + b)(a - b) = a² - b²</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Ejercicios Section -->
+     <section id="section-ejercicios" class="content-section hidden">
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8">
+       <h2 class="text-2xl font-bold text-purple-700 mb-2 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">✏️</span> Ejercicios Interactivos</h2>
+       <div class="flex items-center gap-4 mb-6">
+        <div class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-4 py-2 rounded-full font-bold">
+         ⭐ Puntuación: <span id="score">0</span>/<span id="total">0</span>
+        </div><button onclick="resetScore()" class="text-gray-500 hover:text-gray-700 text-sm underline"> Reiniciar puntuación </button>
+       </div>
+       <div id="exercise-container"><!-- Exercise will be loaded here -->
+       </div>
+       <div class="mt-6 flex gap-4"><button onclick="generateExercise()" class="flex-1 bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white py-4 px-6 rounded-xl font-bold transition-all btn-bounce"> 🎲 Nuevo Ejercicio </button>
+       </div>
+      </div>
+     </section><!-- Calculadora Section -->
+     <section id="section-calculadora" class="content-section hidden">
+      <div class="bg-white rounded-3xl card-shadow p-6 md:p-8">
+       <h2 class="text-2xl font-bold text-purple-700 mb-6 flex items-center gap-2"><span class="bg-purple-100 p-2 rounded-lg">🧮</span> Calculadora de Polinomios</h2>
+       <div class="mb-6"><label for="calc-poly" class="block text-gray-700 font-bold mb-2">Introduce un polinomio:</label> <input type="text" id="calc-poly" placeholder="Ej: 3x^3 + 2x^2 - 5x + 7" class="w-full px-4 py-3 border-2 border-purple-200 rounded-xl focus:border-purple-500 focus:outline-none text-lg font-mono">
+        <p class="text-sm text-gray-500 mt-2">Usa ^ para exponentes (ej: x^2 para x²)</p>
+       </div>
+       <div class="mb-6"><label for="calc-value" class="block text-gray-700 font-bold mb-2">Valor de x:</label> <input type="number" id="calc-value" placeholder="Ej: 2" class="w-full px-4 py-3 border-2 border-purple-200 rounded-xl focus:border-purple-500 focus:outline-none text-lg">
+       </div><button onclick="evaluatePolynomial()" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white py-4 px-6 rounded-xl font-bold transition-all btn-bounce text-lg mb-6"> 🔢 Evaluar Polinomio </button>
+       <div id="calc-result" class="hidden bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-green-200">
+        <h3 class="text-lg font-bold text-green-700 mb-2">Resultado:</h3>
+        <p id="calc-result-text" class="text-2xl font-bold text-green-800 text-center"></p>
+       </div>
+       <div class="mt-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl">
+        <h3 class="text-lg font-bold text-blue-700 mb-4">📊 Analizar Polinomio</h3><button onclick="analyzePolynomial()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 px-6 rounded-xl font-bold transition-all btn-bounce"> 🔍 Analizar </button>
+        <div id="analysis-result" class="hidden mt-4 bg-white rounded-xl p-4 space-y-2">
+        </div>
+       </div>
+      </div>
+     </section>
+    </main><!-- Footer -->
+    <footer class="text-center mt-8 pb-8 fade-in" style="animation-delay: 0.3s;">
+     <p class="text-white/70 text-sm">🎓 Matemáticas 3º ESO - ¡Aprender puede ser divertido! 🚀</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Aprende Polinomios',
+      welcome_message: '¡Bienvenido al mundo de los polinomios! 🎯',
+      primary_color: '#667eea',
+      secondary_color: '#764ba2',
+      accent_color: '#10b981',
+      text_color: '#374151',
+      background_color: '#f3f4f6',
+      font_family: 'Nunito',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+    let currentPolynomial = { coefficients: [4, -3, 2, -1, 5], degree: 4 };
+    let score = 0;
+    let totalExercises = 0;
+    let currentExercise = null;
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (value) => window.elementSdk.setConfig({ accent_color: value })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || defaultConfig.font_size,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      const mainTitle = document.getElementById('main-title');
+      const welcomeMessage = document.getElementById('welcome-message');
+      
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (welcomeMessage) welcomeMessage.textContent = config.welcome_message || defaultConfig.welcome_message;
+
+      // Apply colors
+      const gradientBg = document.querySelector('.gradient-bg');
+      if (gradientBg) {
+        gradientBg.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.secondary_color || defaultConfig.secondary_color} 100%)`;
+      }
+
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${customFont}, Nunito, sans-serif`;
+
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+
+    // Section navigation
+    function showSection(sectionName) {
+      // Hide all sections
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      
+      // Show selected section
+      const selectedSection = document.getElementById(`section-${sectionName}`);
+      if (selectedSection) {
+        selectedSection.classList.remove('hidden');
+        selectedSection.classList.add('fade-in');
+      }
+      
+      // Update tabs
+      document.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.classList.remove('tab-active');
+        tab.classList.add('bg-white/30', 'text-white');
+      });
+      
+      const selectedTab = document.getElementById(`tab-${sectionName}`);
+      if (selectedTab) {
+        selectedTab.classList.add('tab-active');
+        selectedTab.classList.remove('bg-white/30', 'text-white');
+      }
+
+      // Generate exercise if switching to exercises
+      if (sectionName === 'ejercicios' && !currentExercise) {
+        generateExercise();
+      }
+    }
+
+    // Example polynomial functions
+    function revealAnswer(type) {
+      const answerBox = document.getElementById('answer-box');
+      const answerText = document.getElementById('answer-text');
+      
+      const answers = {
+        grado: `📊 El GRADO del polinomio es <strong>${currentPolynomial.degree}</strong> (el mayor exponente)`,
+        coeficientes: `🔢 Los COEFICIENTES son: <strong>${currentPolynomial.coefficients.join(', ')}</strong>`,
+        independiente: `📍 El TÉRMINO INDEPENDIENTE es: <strong>${currentPolynomial.coefficients[currentPolynomial.coefficients.length - 1]}</strong>`,
+        principal: `🎯 El COEFICIENTE PRINCIPAL es: <strong>${currentPolynomial.coefficients[0]}</strong>`
+      };
+      
+      answerText.innerHTML = answers[type];
+      answerBox.classList.remove('hidden');
+      answerBox.classList.add('fade-in');
+    }
+
+    function generateRandomPolynomial() {
+      const degree = Math.floor(Math.random() * 4) + 2; // Degree 2-5
+      const coefficients = [];
+      
+      for (let i = 0; i <= degree; i++) {
+        let coef = Math.floor(Math.random() * 10) - 5;
+        if (i === 0 && coef === 0) coef = Math.floor(Math.random() * 5) + 1;
+        coefficients.push(coef);
+      }
+      
+      currentPolynomial = { coefficients, degree };
+      
+      // Display polynomial
+      let polyStr = '';
+      for (let i = 0; i <= degree; i++) {
+        const coef = coefficients[i];
+        const exp = degree - i;
+        
+        if (coef === 0) continue;
+        
+        if (polyStr && coef > 0) polyStr += ' + ';
+        if (coef < 0) polyStr += ' - ';
+        
+        const absCoef = Math.abs(coef);
+        
+        if (exp === 0) {
+          polyStr += absCoef;
+        } else if (exp === 1) {
+          polyStr += (absCoef === 1 ? '' : absCoef) + 'x';
+        } else {
+          polyStr += (absCoef === 1 ? '' : absCoef) + 'x<sup>' + exp + '</sup>';
+        }
+      }
+      
+      document.getElementById('example-polynomial').innerHTML = polyStr || '0';
+      document.getElementById('answer-box').classList.add('hidden');
+    }
+
+    // Exercise generation
+    function generateExercise() {
+      const types = ['grado', 'evaluar', 'suma', 'identificar'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      
+      let exercise = {};
+      
+      switch(type) {
+        case 'grado':
+          exercise = generateGradoExercise();
+          break;
+        case 'evaluar':
+          exercise = generateEvaluarExercise();
+          break;
+        case 'suma':
+          exercise = generateSumaExercise();
+          break;
+        case 'identificar':
+          exercise = generateIdentificarExercise();
+          break;
+      }
+      
+      currentExercise = exercise;
+      renderExercise(exercise);
+    }
+
+    function generateGradoExercise() {
+      const degree = Math.floor(Math.random() * 4) + 1;
+      const coefficients = [];
+      for (let i = 0; i <= degree; i++) {
+        coefficients.push(Math.floor(Math.random() * 8) - 4 || 1);
+      }
+      
+      const polyStr = formatPolynomial(coefficients);
+      const options = [degree, degree + 1, degree - 1, degree + 2].filter(x => x >= 0);
+      
+      return {
+        type: 'grado',
+        question: `¿Cuál es el grado del polinomio?<br><span class="polynomial-display">${polyStr}</span>`,
+        options: shuffleArray([...new Set(options)]).slice(0, 4),
+        correct: degree
+      };
+    }
+
+    function generateEvaluarExercise() {
+      const a = Math.floor(Math.random() * 5) - 2;
+      const b = Math.floor(Math.random() * 8) - 4;
+      const c = Math.floor(Math.random() * 10) - 5;
+      const x = Math.floor(Math.random() * 5) - 2;
+      
+      const result = a * x * x + b * x + c;
+      const polyStr = formatPolynomial([a || 1, b, c]);
+      
+      const wrongOptions = [result + 1, result - 1, result + 2, result - 2, result * 2].filter(x => x !== result);
+      
+      return {
+        type: 'evaluar',
+        question: `Evalúa P(${x}) si:<br><span class="polynomial-display">P(x) = ${polyStr}</span>`,
+        options: shuffleArray([result, ...wrongOptions.slice(0, 3)]),
+        correct: result
+      };
+    }
+
+    function generateSumaExercise() {
+      const a1 = Math.floor(Math.random() * 5) + 1;
+      const b1 = Math.floor(Math.random() * 8) - 4;
+      const a2 = Math.floor(Math.random() * 5) + 1;
+      const b2 = Math.floor(Math.random() * 8) - 4;
+      
+      const resultA = a1 + a2;
+      const resultB = b1 + b2;
+      
+      const poly1 = `${a1}x + ${b1 >= 0 ? b1 : `(${b1})`}`;
+      const poly2 = `${a2}x + ${b2 >= 0 ? b2 : `(${b2})`}`;
+      const correctStr = formatPolynomial([resultA, resultB]);
+      
+      const options = [
+        correctStr,
+        formatPolynomial([resultA + 1, resultB]),
+        formatPolynomial([resultA, resultB + 1]),
+        formatPolynomial([resultA - 1, resultB - 1])
+      ];
+      
+      return {
+        type: 'suma',
+        question: `Suma los polinomios:<br><span class="font-mono">(${poly1}) + (${poly2})</span>`,
+        options: shuffleArray(options),
+        correct: correctStr
+      };
+    }
+
+    function generateIdentificarExercise() {
+      const types = [
+        { name: 'Monomio', example: '5x²', terms: 1 },
+        { name: 'Binomio', example: '3x + 2', terms: 2 },
+        { name: 'Trinomio', example: 'x² + 2x + 1', terms: 3 }
+      ];
+      
+      const selected = types[Math.floor(Math.random() * types.length)];
+      
+      return {
+        type: 'identificar',
+        question: `¿Qué tipo de polinomio es?<br><span class="polynomial-display">${selected.example}</span>`,
+        options: ['Monomio', 'Binomio', 'Trinomio', 'Polinomio de grado 4'],
+        correct: selected.name
+      };
+    }
+
+    function formatPolynomial(coefficients) {
+      let str = '';
+      const degree = coefficients.length - 1;
+      
+      for (let i = 0; i <= degree; i++) {
+        const coef = coefficients[i];
+        const exp = degree - i;
+        
+        if (coef === 0) continue;
+        
+        if (str && coef > 0) str += ' + ';
+        if (coef < 0) str += ' - ';
+        
+        const absCoef = Math.abs(coef);
+        
+        if (exp === 0) {
+          str += absCoef;
+        } else if (exp === 1) {
+          str += (absCoef === 1 ? '' : absCoef) + 'x';
+        } else {
+          str += (absCoef === 1 ? '' : absCoef) + 'x<sup>' + exp + '</sup>';
+        }
+      }
+      
+      return str || '0';
+    }
+
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function renderExercise(exercise) {
+      const container = document.getElementById('exercise-container');
+      
+      let html = `
+        <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-6 mb-6">
+          <h3 class="text-lg font-bold text-purple-700 mb-4">${exercise.question}</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4" id="options-container">
+      `;
+      
+      exercise.options.forEach((option, index) => {
+        html += `
+          <button onclick="checkAnswer(${index})" id="option-${index}" 
+            class="option-btn bg-white border-2 border-purple-200 hover:border-purple-400 py-4 px-6 rounded-xl font-bold text-purple-700 transition-all btn-bounce text-lg">
+            ${option}
+          </button>
+        `;
+      });
+      
+      html += '</div>';
+      html += '<div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-center font-bold"></div>';
+      
+      container.innerHTML = html;
+    }
+
+    function checkAnswer(selectedIndex) {
+      const selected = currentExercise.options[selectedIndex];
+      const correct = currentExercise.correct;
+      const isCorrect = selected === correct || selected === correct.toString();
+      
+      totalExercises++;
+      if (isCorrect) score++;
+      
+      document.getElementById('score').textContent = score;
+      document.getElementById('total').textContent = totalExercises;
+      
+      // Disable all options
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+      });
+      
+      // Highlight correct/wrong
+      const selectedBtn = document.getElementById(`option-${selectedIndex}`);
+      
+      if (isCorrect) {
+        selectedBtn.classList.remove('border-purple-200', 'text-purple-700');
+        selectedBtn.classList.add('bg-green-500', 'text-white', 'border-green-500', 'pulse-correct');
+      } else {
+        selectedBtn.classList.remove('border-purple-200', 'text-purple-700');
+        selectedBtn.classList.add('bg-red-500', 'text-white', 'border-red-500', 'shake-wrong');
+        
+        // Find and highlight correct answer
+        currentExercise.options.forEach((opt, idx) => {
+          if (opt === correct || opt === correct.toString()) {
+            const correctBtn = document.getElementById(`option-${idx}`);
+            correctBtn.classList.remove('border-purple-200', 'text-purple-700');
+            correctBtn.classList.add('bg-green-500', 'text-white', 'border-green-500');
+          }
+        });
+      }
+      
+      // Show feedback
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.remove('hidden');
+      
+      if (isCorrect) {
+        feedbackBox.className = 'mt-6 p-4 rounded-xl text-center font-bold bg-green-100 text-green-700';
+        feedbackBox.innerHTML = '🎉 ¡Correcto! ¡Muy bien!';
+      } else {
+        feedbackBox.className = 'mt-6 p-4 rounded-xl text-center font-bold bg-red-100 text-red-700';
+        feedbackBox.innerHTML = `❌ Incorrecto. La respuesta correcta es: <strong>${correct}</strong>`;
+      }
+    }
+
+    function resetScore() {
+      score = 0;
+      totalExercises = 0;
+      document.getElementById('score').textContent = '0';
+      document.getElementById('total').textContent = '0';
+    }
+
+    // Calculator functions
+    function parsePolynomial(str) {
+      const coefficients = {};
+      str = str.replace(/\s/g, '').replace(/-/g, '+-');
+      
+      const terms = str.split('+').filter(t => t);
+      
+      terms.forEach(term => {
+        let coef = 1;
+        let exp = 0;
+        
+        if (term.includes('x')) {
+          const parts = term.split('x');
+          coef = parts[0] === '' || parts[0] === '+' ? 1 : parts[0] === '-' ? -1 : parseFloat(parts[0]);
+          
+          if (parts[1] && parts[1].includes('^')) {
+            exp = parseInt(parts[1].replace('^', ''));
+          } else if (parts[1] === '') {
+            exp = 1;
+          }
+        } else {
+          coef = parseFloat(term);
+          exp = 0;
+        }
+        
+        if (!isNaN(coef)) {
+          coefficients[exp] = (coefficients[exp] || 0) + coef;
+        }
+      });
+      
+      return coefficients;
+    }
+
+    function evaluatePolynomial() {
+      const polyStr = document.getElementById('calc-poly').value;
+      const xValue = parseFloat(document.getElementById('calc-value').value);
+      
+      if (!polyStr || isNaN(xValue)) {
+        showCalcResult('⚠️ Por favor, introduce un polinomio y un valor para x', 'error');
+        return;
+      }
+      
+      const coefficients = parsePolynomial(polyStr);
+      let result = 0;
+      
+      for (const [exp, coef] of Object.entries(coefficients)) {
+        result += coef * Math.pow(xValue, parseInt(exp));
+      }
+      
+      showCalcResult(`P(${xValue}) = <strong>${result}</strong>`, 'success');
+    }
+
+    function showCalcResult(message, type) {
+      const resultBox = document.getElementById('calc-result');
+      const resultText = document.getElementById('calc-result-text');
+      
+      resultBox.classList.remove('hidden');
+      resultText.innerHTML = message;
+      
+      if (type === 'error') {
+        resultBox.className = 'bg-gradient-to-r from-red-50 to-pink-50 rounded-xl p-6 border-2 border-red-200';
+        resultText.className = 'text-xl font-bold text-red-800 text-center';
+      } else {
+        resultBox.className = 'bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-green-200';
+        resultText.className = 'text-2xl font-bold text-green-800 text-center';
+      }
+    }
+
+    function analyzePolynomial() {
+      const polyStr = document.getElementById('calc-poly').value;
+      
+      if (!polyStr) {
+        document.getElementById('analysis-result').classList.add('hidden');
+        return;
+      }
+      
+      const coefficients = parsePolynomial(polyStr);
+      const degree = Math.max(...Object.keys(coefficients).map(Number));
+      const leadingCoef = coefficients[degree] || 0;
+      const constantTerm = coefficients[0] || 0;
+      const numTerms = Object.keys(coefficients).filter(k => coefficients[k] !== 0).length;
+      
+      let typeNames = { 1: 'Monomio', 2: 'Binomio', 3: 'Trinomio' };
+      let typeName = typeNames[numTerms] || 'Polinomio';
+      
+      const analysisBox = document.getElementById('analysis-result');
+      analysisBox.classList.remove('hidden');
+      analysisBox.innerHTML = `
+        <div class="flex items-center gap-2 text-blue-700"><span>📊</span> <strong>Grado:</strong> ${degree}</div>
+        <div class="flex items-center gap-2 text-green-700"><span>🎯</span> <strong>Coef. Principal:</strong> ${leadingCoef}</div>
+        <div class="flex items-center gap-2 text-orange-700"><span>📍</span> <strong>Término Independiente:</strong> ${constantTerm}</div>
+        <div class="flex items-center gap-2 text-purple-700"><span>📝</span> <strong>Tipo:</strong> ${typeName}</div>
+        <div class="flex items-center gap-2 text-pink-700"><span>🔢</span> <strong>Número de términos:</strong> ${numTerms}</div>
+      `;
+    }
+
+    // Initialize
+    applyConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c7ae07683404ffb',t:'MTc3MDA0Nzc2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
